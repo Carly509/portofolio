@@ -24,15 +24,15 @@ const directions = [
 type Direction = (typeof directions)[number] | 'center';
 
 const frames: Record<Direction, string> = {
-  center: '/img/portrait/center.jpg',
-  top: '/img/portrait/top.jpg',
-  'top-right': '/img/portrait/top-right.jpg',
-  right: '/img/portrait/right.jpg',
-  'bottom-right': '/img/portrait/bottom-right.jpg',
-  bottom: '/img/portrait/bottom.jpg',
-  'bottom-left': '/img/portrait/bottom-left.jpg',
-  left: '/img/portrait/left.jpg',
-  'top-left': '/img/portrait/top-left.jpg',
+  center: '/img/portrait/center.png',
+  top: '/img/portrait/top.png',
+  'top-right': '/img/portrait/top-right.png',
+  right: '/img/portrait/right.png',
+  'bottom-right': '/img/portrait/bottom-right.png',
+  bottom: '/img/portrait/bottom.png',
+  'bottom-left': '/img/portrait/bottom-left.png',
+  left: '/img/portrait/left.png',
+  'top-left': '/img/portrait/top-left.png',
 };
 
 const TRANSITION_MS = 130;
@@ -115,11 +115,16 @@ export default function Portrait() {
   return (
     <figure className={styles.figure} data-cursor="Operator">
       <div ref={frame} className={styles.frame}>
+        <span className={styles.index} aria-hidden="true">
+          CT / 08
+        </span>
+        <span className={styles.coordinate} aria-hidden="true" />
         {active && previous && (
           <Image
             src={frames[previous]}
             alt=""
-            fill
+            width={418}
+            height={418}
             unoptimized
             sizes="168px"
             className={styles.previous}
@@ -129,14 +134,14 @@ export default function Portrait() {
           key={shown}
           src={frames[shown]}
           alt="Portrait of Carly Tesnor"
-          fill
+          width={418}
+          height={418}
           unoptimized
           priority={shown === 'center'}
           sizes="168px"
           className={styles.current}
         />
 
-        <span className={styles.tone} aria-hidden="true" />
       </div>
 
       <figcaption className={styles.caption}>CT // Portrait</figcaption>

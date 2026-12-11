@@ -1,7 +1,21 @@
 .figure {
+  position: relative;
+  isolation: isolate;
   width: clamp(128px, 16vw, 168px);
   align-self: flex-start;
   margin: 0 0 clamp(18px, 3vh, 28px);
+}
+
+/* The first mockup's simple magenta backing plane. */
+.figure::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -5px;
+  right: -5px;
+  width: 44%;
+  height: 43%;
+  background: var(--mag);
 }
 
 .frame {
@@ -9,32 +23,69 @@
   aspect-ratio: 1;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 50%;
-  background: transparent;
-  /* A soft circular edge lets the photographed backdrop dissolve into either
-     SIGNAL theme rather than reading as a separate rectangular container. */
-  -webkit-mask-image: radial-gradient(
-    circle at center,
-    #000 0%,
-    #000 63%,
-    rgba(0, 0, 0, 0.88) 73%,
-    rgba(0, 0, 0, 0.42) 86%,
-    transparent 100%
+  border: 1px solid color-mix(in srgb, var(--fg-2) 35%, var(--line));
+  background: #191c22;
+}
+
+/* A quiet lower fade keeps the cutout grounded in either theme. */
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 65%,
+    color-mix(in srgb, var(--ground) 70%, transparent)
   );
-  mask-image: radial-gradient(
-    circle at center,
-    #000 0%,
-    #000 63%,
-    rgba(0, 0, 0, 0.88) 73%,
-    rgba(0, 0, 0, 0.42) 86%,
-    transparent 100%
-  );
+}
+
+.frame::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  bottom: 14px;
+  left: 50%;
+  width: 1px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+.index {
+  position: absolute;
+  z-index: 4;
+  top: 9px;
+  left: 10px;
+  color: var(--fg-2);
+  font-family: var(--mono);
+  font-size: 0.4375rem;
+  letter-spacing: 0.12em;
+}
+
+.coordinate {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid var(--cyn);
+  border-right: 1px solid var(--cyn);
 }
 
 .previous,
 .current {
-  object-fit: cover;
-  filter: contrast(1.06) brightness(0.9);
+  position: absolute;
+  left: -12%;
+  bottom: 0;
+  width: 124%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: contrast(1.02);
 }
 
 .previous {
@@ -46,26 +97,9 @@
   animation: frame-in 130ms ease-out both;
 }
 
-/* SIGNAL's two channels tint every gaze direction evenly. The layer sits
-   above the transition, so it also conceals the last trace of a crossfade. */
-.tone {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(135deg, var(--mag), var(--cyn));
-  mix-blend-mode: color;
-  opacity: 0.34;
-  transition: opacity 0.2s ease;
-}
-
-.figure:hover .tone {
-  opacity: 0.12;
-}
-
 .caption {
   display: block;
-  padding-top: 8px;
+  padding-top: 10px;
   font-family: var(--mono);
   font-size: 0.625rem;
   font-weight: 500;

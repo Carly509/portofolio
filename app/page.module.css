@@ -3,15 +3,27 @@
 }
 
 .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(128px, 16vw, 168px);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  padding-bottom: clamp(24px, 4vh, 40px);
+}
+
+.heroContent {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: min(72vh, 700px);
-  padding-bottom: clamp(32px, 6vh, 64px);
+}
+
+.portraitSlot {
+  grid-column: 2;
+  justify-self: end;
 }
 
 .eyebrow {
-  margin: 12px 0 0;
+  margin: 0;
 }
 
 .eyebrow b {
@@ -19,79 +31,233 @@
   font-weight: 500;
 }
 
-/* The name sits directly under the eyebrow — one breath of air, no more. */
+/* Archivo carries the mockup's weight and tight, engineered rhythm. */
 .name {
-  font-size: clamp(1.5rem, 6vw, 4.75rem);
-  font-stretch: 125%;
-  font-weight: 860;
-  line-height: 0.84;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
-  margin: 10px 0 0;
+  width: 100%;
+  margin: 24px 0 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  font-size: clamp(3.15rem, 5.8vw, 5.5rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
 }
 
-/* On approach the channels drift apart again — once, not a loop. */
 .name > span {
   transition: text-shadow 0.25s ease;
 }
 
+.name em {
+  color: var(--mag);
+  font-family: var(--serif);
+  font-size: 1.1em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.name > span:nth-child(3) {
+  animation-delay: 0.24s;
+  white-space: nowrap;
+}
+
+/* On approach the channels drift apart again — once, not a loop. */
 .name:hover > span {
   text-shadow:
     -3px 0 var(--glow-mag),
     3px 0 var(--glow-cyn);
 }
 
-/* The intro runs two columns on a wide screen so neither paragraph outruns a
-   comfortable measure, and stacks below that. */
 .intro {
-  margin-top: clamp(26px, 4vh, 40px);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 16px clamp(24px, 4vw, 48px);
-  max-width: 78ch;
+  margin-top: clamp(28px, 4vh, 38px);
+  max-width: 510px;
 }
 
 .intro p {
-  font-size: clamp(1rem, 0.4vw + 0.94rem, 1.125rem);
-  line-height: 1.75;
-  font-weight: 330;
   color: var(--fg-2);
-  max-width: 48ch;
+  font-size: clamp(1rem, 0.4vw + 0.94rem, 1.125rem);
+  font-weight: 330;
+  line-height: 1.75;
 }
 
-.intro p:first-child {
+.intro strong {
   color: var(--fg);
+  font-weight: 500;
 }
 
-/* The fill rises from the underline on approach. */
-.inline {
-  color: var(--fg);
-  text-decoration: none;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--mag);
-  box-shadow: inset 0 0 var(--mag);
-  transition:
-    box-shadow 0.25s ease,
-    color 0.25s ease;
+.actions {
+  margin-top: clamp(30px, 4vh, 38px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px 26px;
 }
 
-.inline:hover {
-  box-shadow: inset 0 -1.15em var(--mag);
+.primary {
+  min-width: 210px;
+  padding: 16px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background: var(--mag);
   color: var(--on-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
-.elsewhere {
-  margin-top: clamp(30px, 5vh, 48px);
-  padding-top: 20px;
+.primary:hover {
+  box-shadow: 0 0 24px var(--glow-mag);
+  transform: translateY(-2px);
+}
+
+.emailLink {
+  color: var(--fg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.emailLink:hover {
+  color: var(--cyn);
+  text-decoration-color: var(--cyn);
+}
+
+/* Homepage contact remains part of SIGNAL, with the mockup's scale. */
+.contact {
+  position: relative;
+  margin-top: clamp(32px, 5vh, 56px);
+  padding: clamp(70px, 10vw, 120px) 0;
+  overflow: hidden;
   border-top: 1px solid var(--line);
-  display: grid;
-  gap: 14px;
-  width: 100%;
 }
 
-.elsewhere > p {
+.contact::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 70%;
+  height: 100%;
+  right: -15%;
+  bottom: -55%;
+  background: radial-gradient(
+    ellipse at center,
+    var(--glow-mag),
+    transparent 68%
+  );
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.contactLabel {
   margin: 0;
+  color: var(--cyn);
+}
+
+.contactTitle {
+  margin: 24px 0 0;
+  font-size: clamp(3.25rem, 8vw, 7rem);
+  font-stretch: 118%;
+  font-weight: 850;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+}
+
+.contactTitle em {
+  color: var(--mag);
+  font-style: normal;
+}
+
+.contactLink {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  text-decoration: none;
+}
+
+.contactArrow {
+  flex: 0 0 auto;
+  width: clamp(58px, 7vw, 88px);
+  height: clamp(58px, 7vw, 88px);
+  margin-bottom: 4px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--mag);
+  border-radius: 50%;
+  color: var(--mag);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 400;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contactLink:hover .contactArrow {
+  background: var(--mag);
+  color: var(--on-accent);
+  box-shadow: 0 0 28px var(--glow-mag);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 800px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .heroContent {
+    width: 100%;
+  }
+
+  .portraitSlot {
+    order: -1;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .name {
+    font-size: clamp(2.65rem, 12.5vw, 3.75rem);
+    line-height: 0.94;
+  }
+
+  .name > span:last-child {
+    font-size: 0.82em;
+    font-stretch: 76%;
+  }
+
+  .actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contactTitle {
+    font-size: clamp(2.65rem, 12vw, 4rem);
+  }
+
+  .contactLink {
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .contactArrow {
+    width: 52px;
+    height: 52px;
+  }
 }

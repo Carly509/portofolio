@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, JetBrains_Mono } from 'next/font/google';
+import { Archivo, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 
 import Nav from '@/components/nav';
 import Footer from '@/components/footer';
-import Reticle from '@/components/reticle';
 import Telemetry from '@/components/telemetry';
 import ScrollReveal from '@/components/scroll-reveal';
 import GridWave from '@/components/grid-wave';
@@ -12,9 +11,9 @@ import { site } from '@/content/site';
 
 import './globals.css';
 
-/* Two voices: a wide grotesque that does display and body duty (body text is
-   the same face, weighed light), and a mono for anything a machine produced.
-   Self-hosted at build time by next/font — no CDN, no layout shift. */
+/* Three voices: Archivo for display and body, Instrument Serif for the human
+   accent, and JetBrains Mono for machine-produced details. Self-hosted at
+   build time by next/font — no CDN, no layout shift. */
 const display = Archivo({
   subsets: ['latin'],
   axes: ['wdth'],
@@ -25,6 +24,14 @@ const display = Archivo({
 const mono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
+  display: 'swap',
+});
+
+const serif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: 'italic',
+  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -90,7 +97,7 @@ export default function RootLayout({
     // downward.
     <html
       lang="en"
-      className={`${display.variable} ${mono.variable}`}
+      className={`${display.variable} ${mono.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -120,7 +127,6 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <Telemetry />
-        <Reticle />
         <CommandPalette />
         <ScrollReveal />
       </body>

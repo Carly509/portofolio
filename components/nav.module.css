@@ -17,21 +17,28 @@
 
 .brand {
   position: relative;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
   flex: 0 0 auto;
-  padding: 4px 0;
 }
 
-.brandSigil {
+.brandMark {
+  display: block;
+  width: 32px;
+  height: 32px;
   color: var(--mag);
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
 }
 
-.brand[data-active] .brandSigil {
-  text-shadow: 0 0 10px var(--glow-mag);
+.brand:hover .brandMark {
+  transform: translateY(-1px);
+}
+
+.brand[data-active] .brandMark {
+  filter: drop-shadow(0 0 6px var(--glow-mag));
 }
 
 .links {

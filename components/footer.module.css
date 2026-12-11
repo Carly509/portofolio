@@ -4,28 +4,12 @@
 }
 
 .inner {
-  padding-top: 40px;
-  padding-bottom: 56px;
-}
-
-.sign {
-  margin: 0;
-  font-family: var(--display);
-  font-stretch: 122%;
-  font-weight: 840;
-  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.sign b {
-  color: var(--mag);
-  font-weight: 840;
+  padding-top: 30px;
+  padding-bottom: 36px;
 }
 
 .note {
-  margin-top: 14px;
+  margin: 0;
   font-family: var(--mono);
   font-size: 0.625rem;
   letter-spacing: 0.12em;

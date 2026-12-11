@@ -46,7 +46,23 @@ export default function Nav() {
           data-cursor="Home"
           onClick={close}
         >
-          CT<span className={styles.brandSigil}>://</span>
+          <svg
+            className={styles.brandMark}
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M23 8H12C8.7 8 6 10.7 6 14V26C6 29.3 8.7 32 12 32H23"
+              stroke="currentColor"
+              strokeWidth="3"
+            />
+            <path
+              d="M19 13H34M26.5 13V32"
+              stroke="currentColor"
+              strokeWidth="3"
+            />
+          </svg>
         </Link>
 
         <nav className={styles.links} aria-label="Primary">

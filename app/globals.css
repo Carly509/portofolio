@@ -24,6 +24,7 @@
     Arial, sans-serif;
   --mono: var(--font-mono), ui-monospace, 'SF Mono', SFMono-Regular, Menlo,
     monospace;
+  --serif: var(--font-serif), 'Instrument Serif', Georgia, serif;
 
   /* scale */
   --step-title: clamp(2rem, 4.6vw, 3.25rem);
@@ -118,14 +119,6 @@ body {
   transition:
     background 0.35s ease,
     color 0.35s ease;
-}
-
-/* The reticle replaces the system cursor, but only once JS has mounted it
-   and only on precise pointers — no-JS and touch users keep theirs. */
-body.has-reticle,
-body.has-reticle a,
-body.has-reticle button {
-  cursor: none;
 }
 
 h1,

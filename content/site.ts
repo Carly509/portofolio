@@ -21,7 +21,6 @@ export const site = {
    masthead. Contact is a mailto rather than a page: clicking it opens their
    mail client with the address filled in, which is the whole job a form did. */
 export const nav = [
-  { label: 'Side Projects', href: '/work' },
   { label: 'Writing', href: '/writing' },
   { label: 'About', href: '/about' },
   { label: 'Email', href: `mailto:${site.email}`, external: true },
